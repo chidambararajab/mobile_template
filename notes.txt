@@ -1,0 +1,78 @@
+Act as a senior Flutter architect and generate a production-ready base template for a Todo application using Flutter and BLoC (flutter_bloc) with clean architecture and best practices.
+
+PROJECT GOAL:
+This project will serve as a reusable base template for future Flutter apps, so structure, scalability, and maintainability are critical.
+
+REQUIREMENTS:
+
+1. ARCHITECTURE:
+- Use Clean Architecture (Presentation, Domain, Data layers)
+- Apply SOLID principles
+- Use dependency injection (preferably get_it)
+- Proper folder structure with clear separation of concerns
+
+2. STATE MANAGEMENT:
+- Use BLoC (flutter_bloc)
+- Include events, states, and blocs for todos
+- Handle loading, success, and error states properly
+
+3. FEATURES / SCREENS:
+- Todo List Screen:
+  - Fetch todos from API
+  - Display list with loading and error states
+- Add Todo Screen:
+  - Form to create a new todo
+  - POST request integration
+- Profile Screen:
+  - Static mock data UI (for now)
+
+4. NAVIGATION:
+- Implement scalable navigation (preferably using named routes or GoRouter)
+- Bottom navigation bar with 3 tabs:
+  - Todos
+  - Add Todo
+  - Profile
+
+5. API INTEGRATION:
+Use the following endpoints:
+
+GET Todos:
+https://dummyjson.com/todos?limit=3&skip=10
+
+POST Todo:
+https://dummyjson.com/todos/add
+
+Example JSON response:
+{
+  "todos": [
+    {
+      "id": 11,
+      "todo": "Text a friend...",
+      "completed": false,
+      "userId": 39
+    }
+  ]
+}
+
+6. NETWORK LAYER:
+- Use Dio for API calls
+- Create reusable API client
+- Handle errors and responses cleanly
+
+7. MODELS:
+- Create proper data models with JSON serialization
+
+8. CODE QUALITY:
+- Follow best practices for readability and scalability
+- Add comments where necessary
+- Ensure null safety
+
+9. BONUS (Optional but preferred):
+- Basic theming setup (light/dark ready)
+- Logging/interceptors for API
+- Reusable widgets/components
+
+OUTPUT FORMAT:
+- Provide full folder structure
+- Include key files with code (main.dart, bloc, screens, repository, etc.)
+- Keep code modular and clean

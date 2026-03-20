@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mobile_template/core/di/injection_container.dart';
+import 'package:mobile_template/core/navigation/app_router.dart';
+import 'package:mobile_template/core/theme/app_theme.dart';
+import 'package:mobile_template/features/add_todo/presentation/bloc/add_todo_bloc.dart';
+import 'package:mobile_template/features/todo/presentation/bloc/todo_bloc.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDependencies();
   runApp(const MainApp());
 }
 
@@ -9,11 +17,22 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<TodoBloc>(
+          create: (context) => sl<TodoBloc>(),
         ),
+        BlocProvider<AddTodoBloc>(
+          create: (context) => sl<AddTodoBloc>(),
+        ),
+      ],
+      child: MaterialApp.router(
+        title: 'Todo App',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: ThemeMode.system,
+        routerConfig: AppRouter.router,
       ),
     );
   }
